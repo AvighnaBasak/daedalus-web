@@ -1,9 +1,12 @@
 import { Reveal } from "./Reveal";
 import { GitHubIcon } from "./Header";
+import { WindowsIcon, LinuxIcon } from "./OsIcons";
 
 const GITHUB = "https://github.com/AvighnaBasak/Daedalus";
-const DOWNLOAD =
-  "https://github.com/AvighnaBasak/Daedalus/releases/latest/download/Daedalus_0.1.0_x64-setup.exe";
+const WIN_DOWNLOAD =
+  "https://github.com/AvighnaBasak/Daedalus/releases/download/daedalus_new/Daedalus_0.1.1_x64-setup.exe";
+const LINUX_DOWNLOAD =
+  "https://github.com/AvighnaBasak/Daedalus/releases/download/daedalus_linux/Daedalus_0.1.1_amd64.AppImage";
 
 export function Hero() {
   return (
@@ -28,17 +31,24 @@ export function Hero() {
         <Reveal delay={240}>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={DOWNLOAD}
-              className="group flex w-full items-center justify-center gap-2.5 rounded-full bg-red px-7 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-red-hover sm:w-auto"
+              href={WIN_DOWNLOAD}
+              className="flex w-full items-center justify-center gap-2.5 rounded-full bg-red px-7 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-red-hover sm:w-auto"
             >
-              <WindowsIcon />
+              <WindowsIcon size={16} />
               Download for Windows
+            </a>
+            <a
+              href={LINUX_DOWNLOAD}
+              className="flex w-full items-center justify-center gap-2.5 rounded-full border border-line-strong px-7 py-3.5 text-[15px] font-medium text-ink-emphasis transition-colors hover:border-[#4a4a4a] hover:bg-surface-1 sm:w-auto"
+            >
+              <LinuxIcon size={16} />
+              Download for Linux
             </a>
             <a
               href={GITHUB}
               target="_blank"
               rel="noreferrer"
-              className="flex w-full items-center justify-center gap-2.5 rounded-full border border-line-strong px-7 py-3.5 text-[15px] text-ink-secondary transition-colors hover:border-[#4a4a4a] hover:text-ink-emphasis sm:w-auto"
+              className="flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-[15px] text-ink-muted transition-colors hover:text-ink-emphasis sm:w-auto"
             >
               <GitHubIcon size={16} />
               View on GitHub
@@ -48,19 +58,11 @@ export function Hero() {
 
         <Reveal delay={320}>
           <p className="mt-5 text-[12.5px] text-ink-disabled">
-            v0.1.0 · Windows 10 and 11 · Needs the Claude Code CLI, Daedalus
-            can install it for you
+            v0.1.1 · Windows 10 &amp; 11 and Linux (x86_64) · Needs the Claude
+            Code CLI, Daedalus can install it for you
           </p>
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function WindowsIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <path d="M3 5.1 10.5 4v7.6H3V5.1Zm0 13.8 7.5 1.1v-7.5H3v6.4ZM11.6 3.8 21 2.5v9.1h-9.4V3.8Zm0 16.4L21 21.5v-9h-9.4v7.7Z" />
-    </svg>
   );
 }
